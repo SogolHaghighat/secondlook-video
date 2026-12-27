@@ -1,0 +1,58 @@
+[project]
+name = "secondlook-video"
+version = "0.1.0"
+description = 'SecondLook: the system from "Glance, Notice, Attend: Agentic Query-Agnostic Indexing of Long Videos" (ECIR 2027)'
+readme = "README.md"
+requires-python = ">=3.12"
+# license: TBC (add `license = "..."` and a LICENSE file once chosen)
+keywords = ["video indexing", "agentic video understanding", "moment retrieval",
+            "vision-language models", "long video"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Multimedia :: Video",
+]
+# The agent itself: talks to the VLM server and the planner API over HTTP, needs no GPU.
+# Exact versions used for the ECIR 2027 submission: requirements-submission.txt.
+dependencies = [
+    "sqlalchemy>=2.0",
+    "pydantic>=2.0",
+    "openai>=1.0",
+    "httpx>=0.27",
+    "python-dotenv>=1.0",
+    "numpy>=1.26",
+    "pillow>=10.1",
+    "decord2>=3.4",                    # frame decoding at ingestion (imported as `decord`)
+    "scenedetect>=0.6",                # the shot_boundary segmentation strategy
+    "opencv-python-headless>=4.8",     # needed by scenedetect
+]
+
+[project.optional-dependencies]
+# The Molmo2-4B server. Needs a CUDA GPU. Versions of the model stack follow the Molmo2-4B
+# model card and the submission.
+server = [
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "transformers==4.57.1",
+    "torch==2.14.0",
+    "torchvision==0.29.0",
+    "accelerate==1.15.0",
+    "einops==0.8.2",
+    "molmo-utils==0.0.1",              # only for `python -m secondlook_video.server.contract`
+]
+
+[project.scripts]
+secondlook-video = "secondlook_video.cli:main"
+
+[project.urls]
+Repository = "https://github.com/SogolHaghighat/secondlook-video"   
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"secondlook_video.server" = ["molmo_video_contract.json"]

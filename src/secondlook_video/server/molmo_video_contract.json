@@ -1,0 +1,31 @@
+{
+  "video_type": "ndarray",
+  "dtype": "uint8",
+  "ndim": 4,
+  "channels_last": true,
+  "metadata_type": "dict",
+  "metadata_keys": [
+    "total_num_frames",
+    "fps",
+    "duration",
+    "video_backend",
+    "frames_indices",
+    "height",
+    "width"
+  ],
+  "metadata_example": {
+    "total_num_frames": "23288",
+    "fps": "25.0",
+    "duration": "931.52001953125",
+    "video_backend": "'decord'",
+    "frames_indices": "ndarray shape=(384,) dtype=float64 head=[0.0, 60.804176330566406, 121.60835266113281, 182.41252899169922, 243.21670532226562]",
+    "height": "1080",
+    "width": "1920"
+  },
+  "frames_indices_type": "ndarray",
+  "video_backend_value": "decord",
+  "video_kwargs": {
+    "do_sample_frames": false
+  },
+  "observed_sample_fps": 0.41222946576417385
+}

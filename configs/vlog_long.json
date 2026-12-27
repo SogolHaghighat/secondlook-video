@@ -1,0 +1,8 @@
+{
+  "max_notice_attend_rounds": 20,
+  "critic_every_n_rounds": 3,
+  "max_vlm_calls": 40,
+  "max_planner_tokens": 1000000,
+  "max_steps": 200,
+  "critic_min_gap_seconds": 60
+}
